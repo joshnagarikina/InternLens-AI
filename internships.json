@@ -1,0 +1,39 @@
+[
+    {
+        "id": 1,
+        "company": "Google",
+        "role": "Software Engineering Intern",
+        "min_cgpa": 7.5,
+        "min_semester": 5,
+        "branches": ["CSE", "IT"],
+        "required_skills": ["python", "dsa", "git", "sql"]
+    },
+    {
+        "id": 2,
+        "company": "Microsoft",
+        "role": "AI Engineering Intern",
+        "min_cgpa": 8.0,
+        "min_semester": 6,
+        "branches": ["CSE", "IT", "AIML"],
+        "required_skills": ["python", "machine learning", "sql", "fastapi"]
+    },
+    {
+        "id": 3,
+        "company": "Amazon",
+        "role": "Software Development Intern",
+        "min_cgpa": 7.0,
+        "min_semester": 5,
+        "branches": ["CSE", "IT", "ECE"],
+        "required_skills": ["java", "dsa", "git", "sql"]
+    },
+    {
+        "id": 4,
+        "company": "NVIDIA",
+        "role": "AI Engineering Intern",
+        "min_cgpa": 8.0,
+        "min_semester": 6,
+        "branches": ["CSE", "AIML", "ECE"],
+        "required_skills": ["python", "c++", "machine learning", "CUDA"]
+    }
+
+]
