@@ -1,12 +1,14 @@
 from eligibility import check_eligibility
 from skills import analyse_skills
 from data import load_internships
+from validation import get_valid_number, get_valid_text
 
 print("Welcome to InternLens AI")
-
 # Load internship data
 internships = load_internships()
-
+if not internships:
+    print("No internships available.")
+    raise SystemExit
 # Display available internships
 print("\nAvailable Internships:")
 
@@ -19,27 +21,37 @@ for internship in internships:
     )
 
 # Select an internship
-choice = int(input("\nSelect internship ID: "))
+while True:
+    try:
+        choice = int(input("\nSelect internship ID: "))
 
-selected = None
+        selected = None
 
-for internship in internships:
-    if internship["id"] == choice:
-        selected = internship
-        break
+        for internship in internships:
+            if internship["id"] == choice:
+                selected = internship
+                break
 
-if selected is None:
-    print("Invalid internship ID")
-    exit()
+        if selected is not None:
+            break
 
-print("\nSelected:", selected["company"])
-print("Role:", selected["role"])
+        print("Internship ID not found. Try again.")
+
+    except ValueError:
+        print("Please enter a numeric internship ID.")
 
 # Collect student details
-name = input("\nEnter your name: ")
-cgpa = float(input("Enter your CGPA: "))
-semester = int(input("Enter your semester: "))
-branch = input("Enter your branch: ").strip().upper()
+name = get_valid_text("Enter your name: ")
+cgpa = get_valid_number(
+    "Enter your CGPA: ", 0, 10, float
+)
+
+semester = get_valid_number(
+    "Enter your semester: ", 1, 8, int
+)
+branch = get_valid_text(
+    "Enter your branch: "
+).upper()
 
 # Check academic eligibility
 result = check_eligibility(

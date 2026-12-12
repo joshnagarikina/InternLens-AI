@@ -1,10 +1,17 @@
 import json
+from pathlib import Path
 
 def load_internships():
-    with open("internships.json", "r") as file:
-        internships = json.load(file)
+    path = Path(__file__).parent / "internships.json"
 
-    return internships
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            return json.load(file)
 
-internships = load_internships()
-print(internships)
+    except FileNotFoundError:
+        print("Internship data file not found.")
+        return []
+
+    except json.JSONDecodeError:
+        print("Internship data contains invalid JSON.")
+        return []
